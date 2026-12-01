@@ -136,12 +136,25 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <section v-else class="eventos-grid" aria-label="Eventos disponíveis em Palmas">
-      <EventoCard
-        v-for="evento in eventos"
-        :key="evento.id"
-        :evento="evento"
-      />
+    <section v-else class="eventos-area" aria-label="Eventos disponíveis em Palmas">
+      <div class="aviso-detalhes" role="note">
+        <span class="aviso-icone" aria-hidden="true">i</span>
+        <div>
+          <strong>Quer ver todas as informações de um evento?</strong>
+          <p>
+            Clique em <b>Ver informações</b> no card para consultar a descrição,
+            data, horário, endereço, organizador e links oficiais.
+          </p>
+        </div>
+      </div>
+
+      <div class="eventos-grid">
+        <EventoCard
+          v-for="evento in eventos"
+          :key="evento.id"
+          :evento="evento"
+        />
+      </div>
     </section>
   </div>
 </template>
@@ -261,6 +274,56 @@ onBeforeUnmount(() => {
   z-index: 2;
   margin: -84px clamp(10px, 3vw, 32px) 0;
   animation: cp-fade-up 0.7s var(--ease-out) 0.35s backwards;
+}
+
+/* =========================================================
+   ORIENTAÇÃO PARA CONSULTAR OS DETALHES
+   ========================================================= */
+.eventos-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aviso-detalhes {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px 18px;
+  border: 1px solid #c9def8;
+  border-radius: 16px;
+  background: #eef6ff;
+  color: #24466f;
+}
+
+.aviso-icone {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1154d9;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.aviso-detalhes strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #08428c;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.aviso-detalhes p {
+  margin: 0;
+  color: #456384;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -406,6 +469,27 @@ html[data-theme='escuro'] .hero h1::before {
 
 html[data-theme='escuro'] .hero p {
   color: #dceaff;
+}
+
+html[data-theme='escuro'] .aviso-detalhes {
+  border: 1px solid #243e5e;
+  background-image: none;
+  background-color: #112133;
+  color: #b5cce7;
+}
+
+html[data-theme='escuro'] .aviso-icone {
+  background-image: none;
+  background-color: #1154d9;
+  color: #ffffff;
+}
+
+html[data-theme='escuro'] .aviso-detalhes strong {
+  color: #a8c9f4;
+}
+
+html[data-theme='escuro'] .aviso-detalhes p {
+  color: #b0c2d6;
 }
 
 html[data-theme='escuro'] .estado-feedback {

@@ -33,7 +33,9 @@ defineProps<{
         <span :class="['badge-valor', { gratuito: evento.gratuito }]">
           {{ evento.formatarValor() }}
         </span>
-        <span class="ver-detalhes">Ver detalhes →</span>
+        <span class="ver-detalhes">
+          Ver informações <span aria-hidden="true">→</span>
+        </span>
       </div>
     </div>
   </RouterLink>
@@ -241,15 +243,29 @@ defineProps<{
 }
 
 .ver-detalhes {
-  color: #1154d9;
-  font-size: 13.5px;
-  font-weight: 750;
-  transition: transform 0.3s var(--ease-out), color var(--dur-fast) ease;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #1154d9;
+  border-radius: 10px;
+  background: #1154d9;
+  box-shadow: 0 4px 10px rgb(17 84 217 / 16%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out), background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
 .evento-card:hover .ver-detalhes {
-  transform: translateX(5px);
-  color: #08428c;
+  transform: translateY(-1px);
+  border-color: #08428c;
+  background: #08428c;
+  box-shadow: 0 6px 14px rgb(8 66 140 / 24%);
+  color: #fff;
 }
 
 /* ===== TEMA ESCURO (gerado por scripts/gerar-tema-escuro.mjs — não editar este trecho) ===== */
@@ -338,11 +354,19 @@ html[data-theme='escuro'] .badge-valor.gratuito {
 }
 
 html[data-theme='escuro'] .ver-detalhes {
-  color: #88abf0;
+  border: 1px solid #1154d9;
+  background-image: none;
+  background-color: #1154d9;
+  box-shadow: 0 4px 10px rgb(17 84 217 / 16%);
+  color: #ffffff;
 }
 
 html[data-theme='escuro'] .evento-card:hover .ver-detalhes {
-  color: #a8c9f4;
+  border-color: #08428c;
+  background-image: none;
+  background-color: #08428c;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 52.8%);
+  color: #ffffff;
 }
 /* ===== FIM DO TEMA ESCURO GERADO ===== */
 </style>
